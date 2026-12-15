@@ -4,6 +4,10 @@ An embedded frequency-domain analysis system developed using the **Infineon/Cypr
 
 The design integrates hardware-level ADC sampling, DMA-assisted data movement, and a dual-channel interleaving technique to improve acquisition throughput. Processed spectral data is transferred over UART to a PC application for visualization and measurement.
 
+## Project Demonstration
+
+![PSoC FFT Spectrum Analyzer GUI](Captures/FFT_App_Capture_2026-12-11_16-01-34.png)
+
 ## Project Overview
 
 The system follows an embedded-to-desktop processing architecture:
@@ -65,6 +69,9 @@ PSoC-Based-FFT-Spectrum-Analyzer/
 ├── requirements.txt
 │
 ├── Captures/
+│   ├── FFT_App_Capture_*.png
+│   └── FFT_Screenshots.txt
+│
 ├── Report/
 │   └── FFT_Spectrum_Analyzer_Project_Report.pdf
 │
@@ -117,20 +124,33 @@ Select the appropriate COM port and baud rate to establish communication with th
 The implementation was evaluated across different ADC resolutions, sampling frequencies, and UART transmission configurations.
 
 The measurements include:
-
 - FFT execution time for different ADC resolutions.
 - Embedded spectrum generation rate.
 - UART transmission overhead.
 - Sampling-frequency and throughput characteristics.
 - Effect of transmission decimation on PC-side data reception.
 
-Supporting timing captures and experimental measurements are available in the repository.
+### Execution Timing Measurements
+
+The following captures show the measured execution timings for different ADC resolutions.
+
+**8-bit ADC configuration**
+
+![8-bit timing measurements](8Bit_Timings.png)
+
+**10-bit ADC configuration**
+
+![10-bit timing measurements](10Bit_Timings.png)
+
+**12-bit ADC configuration**
+
+![12-bit timing measurements](12Bit_Timings.png)
 
 ## Documentation and Demonstrations
 
 - **Project Report:** Detailed documentation of the system architecture, implementation, testing methodology, and experimental results is available in `Report/`.
 - **GUI Captures:** The `Captures/` directory contains spectrum visualization results for different input signals and operating configurations.
-- **Performance Data:** Timing measurements and sampling-rate results are included in the root directory.
+- **Performance Data:** Timing captures and sampling-rate measurements are included in the repository.
 
 ## Contributors
 
